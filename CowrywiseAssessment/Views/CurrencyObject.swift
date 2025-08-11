@@ -1,3 +1,10 @@
+//
+//CurrencyObject.swift
+//  CowrywiseAssessment
+//
+//  Created by GIGL-IT on 05/08/2025.
+//
+
 import RealmSwift
 
 class CurrencyObject: Object {
