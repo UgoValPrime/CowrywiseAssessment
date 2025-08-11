@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24112" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24057"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Currency Converter View Controller-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="CurrencyConverterViewController" customModule="CowrywiseAssessment" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" horizontalCompressionResistancePriority="749" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PJr-it-R1r">
+                                <rect key="frame" x="22.000000000000004" y="75" width="42.333333333333343" height="55.666666666666657"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="55.670000000000002" id="RsL-cd-FRD"/>
+                                </constraints>
+                                <color key="tintColor" red="0.38823529410000002" green="0.8393554688" blue="0.6235351562" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title=" ">
+                                    <imageReference key="image" image="line.3.horizontal" catalog="system" symbolScale="default"/>
+                                    <backgroundConfiguration key="background">
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <color key="strokeColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </backgroundConfiguration>
+                                    <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="30" scale="large" weight="medium"/>
+                                    <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
+                                    <color key="baseForegroundColor" red="0.38823529410000002" green="0.83921568629999999" blue="0.62352941179999999" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="menuTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Zc3-yJ-mz0"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="LgS-Wy-vZk">
+                                <rect key="frame" x="283.66666666666669" y="75" width="87.333333333333314" height="35.666666666666657"/>
+                                <color key="tintColor" red="0.3842773438" green="0.8393554688" blue="0.6157226562" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Sign up" titleAlignment="trailing">
+                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="18"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="signUpTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="QLT-W8-gjl"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="94y-Ai-pdN">
+                                <rect key="frame" x="22" y="198" width="180" height="75.666666666666686"/>
+                                <color key="tintColor" systemColor="tintColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="180" id="Uur-WU-RB9"/>
+                                </constraints>
+                                <attributedString key="attributedText">
+                                    <fragment content="Currency Calculator.">
+                                        <attributes>
+                                            <color key="NSColor" red="0.00277695519147968" green="0.48435710854660252" blue="0.96046874999999998" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                            <font key="NSFont" size="29" name="Futura-Bold"/>
+                                            <paragraphStyle key="NSParagraphStyle" alignment="left" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                        </attributes>
+                                    </fragment>
+                                </attributedString>
+                                <color key="highlightedColor" name="AccentColor"/>
+                            </label>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="w84-E8-u9Y">
+                                <rect key="frame" x="22" y="308.66666666666669" width="349" height="48"/>
+                                <color key="backgroundColor" systemColor="tertiarySystemFillColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="48" id="7ox-PL-Tub"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" clearsOnBeginEditing="YES" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="uMg-b0-vNL">
+                                <rect key="frame" x="22" y="376.66666666666669" width="349" height="48"/>
+                                <color key="backgroundColor" systemColor="tertiarySystemFillColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="48" id="aLH-FD-Ojs"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" translatesAutoresizingMaskIntoConstraints="NO" id="KRw-Y9-pfc">
+                                <rect key="frame" x="22" y="464.66666666666669" width="349" height="70.000000000000057"/>
+                                <subviews>
+                                    <button toolTip="chevron" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gkg-0Z-ypD">
+                                        <rect key="frame" x="0.0" y="0.0" width="84" height="70"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" image="chevron.compact.down" catalog="system" imagePlacement="trailing" title=" EUR">
+                                            <fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="16"/>
+                                            <color key="baseForegroundColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="fromCurrencyTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="gbD-GA-ig6"/>
+                                        </connections>
+                                    </button>
+                                    <button toolTip="chevron" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fV1-qR-DIU">
+                                        <rect key="frame" x="149.66666666666666" y="0.0" width="54.666666666666657" height="70"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" image="arrow.left.arrow.right" catalog="system" imagePlacement="trailing" title=" ">
+                                            <color key="baseForegroundColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="swapCurrencies:" destination="BYZ-38-t0r" eventType="touchUpInside" id="iPM-Oc-kJt"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JMH-cJ-yfE">
+                                        <rect key="frame" x="269.66666666666669" y="0.0" width="79.333333333333314" height="70"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" image="chevron.compact.down" catalog="system" imagePlacement="trailing" title="PLN">
+                                            <fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="16"/>
+                                            <color key="baseForegroundColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="toCurrencyTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="wEB-gk-mtM"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="70" id="LIE-ra-Ef0"/>
+                                </constraints>
+                            </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="knS-Tj-akg">
+                                <rect key="frame" x="22" y="554.66666666666663" width="349" height="60"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="60" id="UWH-t0-FND"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Convert">
+                                    <fontDescription key="titleFontDescription" type="boldSystem" pointSize="24"/>
+                                    <color key="baseBackgroundColor" red="0.3881835938" green="0.8393554688" blue="0.6235351562" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="convertTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="uSo-kw-bTm"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Mid-market exchange rate at 13:38 UTC" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" showsExpansionTextWhenTruncated="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BE3-s4-DdJ">
+                                <rect key="frame" x="75" y="630.66666666666663" width="243" height="15.666666666666629"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                <color key="textColor" red="0.0" green="0.51004632559999996" blue="0.93782106160000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vrz-72-crC">
+                                <rect key="frame" x="326" y="626.66666666666663" width="24" height="24"/>
+                                <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="24" id="EUc-0Z-1uU"/>
+                                    <constraint firstAttribute="height" constant="24" id="HTi-mR-N5r"/>
+                                </constraints>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" image="info" catalog="system"/>
+                                <buttonConfiguration key="configuration" style="plain" image="info" catalog="system"/>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="knS-Tj-akg" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="22" id="4ec-jA-Eqe"/>
+                            <constraint firstItem="uMg-b0-vNL" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="22" id="5Ob-Md-ojV"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="w84-E8-u9Y" secondAttribute="trailing" constant="22" id="EAa-tc-yfp"/>
+                            <constraint firstItem="KRw-Y9-pfc" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="22" id="Gc5-jN-aZs"/>
+                            <constraint firstItem="w84-E8-u9Y" firstAttribute="top" secondItem="94y-Ai-pdN" secondAttribute="bottom" constant="35" id="K8t-gF-FbU"/>
+                            <constraint firstItem="94y-Ai-pdN" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="22" id="Mai-Bv-BvJ"/>
+                            <constraint firstItem="LgS-Wy-vZk" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="PJr-it-R1r" secondAttribute="trailing" constant="8" symbolic="YES" id="OLs-4T-FTN"/>
+                            <constraint firstItem="vrz-72-crC" firstAttribute="top" secondItem="knS-Tj-akg" secondAttribute="bottom" constant="12" id="Paa-sk-8zZ"/>
+                            <constraint firstItem="PJr-it-R1r" firstAttribute="leading" secondItem="8bC-Xf-vdC" secondAttribute="leading" constant="22" id="QX5-uM-rsh"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="uMg-b0-vNL" secondAttribute="trailing" constant="22" id="SXF-x4-7r5"/>
+                            <constraint firstItem="94y-Ai-pdN" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="80" id="W8D-a7-6Sa"/>
+                            <constraint firstItem="BE3-s4-DdJ" firstAttribute="top" secondItem="knS-Tj-akg" secondAttribute="bottom" constant="16" id="aV9-nC-vmq"/>
+                            <constraint firstItem="w84-E8-u9Y" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="22" id="asH-Bc-saR"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="knS-Tj-akg" secondAttribute="trailing" constant="22" id="biL-w6-GdP"/>
+                            <constraint firstItem="BE3-s4-DdJ" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="75" id="e9j-Kl-Uh4"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="KRw-Y9-pfc" secondAttribute="trailing" constant="22" id="gtP-zr-1bl"/>
+                            <constraint firstItem="KRw-Y9-pfc" firstAttribute="top" secondItem="uMg-b0-vNL" secondAttribute="bottom" constant="40" id="gzh-6S-IjE"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="BE3-s4-DdJ" secondAttribute="trailing" constant="75" id="igg-U7-Nx4"/>
+                            <constraint firstItem="PJr-it-R1r" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" constant="75" id="itr-wf-IHr"/>
+                            <constraint firstItem="LgS-Wy-vZk" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" constant="75" id="mY2-Vg-GVN"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="94y-Ai-pdN" secondAttribute="trailing" symbolic="YES" id="pdb-2g-fhX"/>
+                            <constraint firstAttribute="trailing" secondItem="LgS-Wy-vZk" secondAttribute="trailing" constant="22" id="sJg-mB-OvO"/>
+                            <constraint firstItem="vrz-72-crC" firstAttribute="leading" secondItem="BE3-s4-DdJ" secondAttribute="trailing" constant="8" symbolic="YES" id="sQ7-iB-tfq"/>
+                            <constraint firstItem="uMg-b0-vNL" firstAttribute="top" secondItem="w84-E8-u9Y" secondAttribute="bottom" constant="20" id="vPJ-fU-FWA"/>
+                            <constraint firstItem="knS-Tj-akg" firstAttribute="top" secondItem="KRw-Y9-pfc" secondAttribute="bottom" constant="20" id="xkb-Ge-wNW"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="amountTextField" destination="w84-E8-u9Y" id="7xl-T9-yOm"/>
+                        <outlet property="convertButton" destination="knS-Tj-akg" id="HGQ-I1-y6l"/>
+                        <outlet property="fromCurrencyButton" destination="gkg-0Z-ypD" id="0Qu-kZ-gRq"/>
+                        <outlet property="infoButton" destination="vrz-72-crC" id="XgC-he-2RA"/>
+                        <outlet property="menuButton" destination="PJr-it-R1r" id="ww6-Ig-omY"/>
+                        <outlet property="rateInfoLabel" destination="BE3-s4-DdJ" id="j17-vj-Sj6"/>
+                        <outlet property="resultTextField" destination="uMg-b0-vNL" id="B2E-WN-MJR"/>
+                        <outlet property="signUpButton" destination="LgS-Wy-vZk" id="WRW-Sx-Ted"/>
+                        <outlet property="swapButton" destination="fV1-qR-DIU" id="sXg-Rn-U3s"/>
+                        <outlet property="titleLabel" destination="94y-Ai-pdN" id="dHP-9m-8sM"/>
+                        <outlet property="toCurrencyButton" destination="JMH-cJ-yfE" id="ang-OJ-8Q0"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="192" y="-435"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="arrow.left.arrow.right" catalog="system" width="120" height="128"/>
+        <image name="chevron.compact.down" catalog="system" width="128" height="42"/>
+        <image name="info" catalog="system" width="88" height="128"/>
+        <image name="line.3.horizontal" catalog="system" width="128" height="65"/>
+        <namedColor name="AccentColor">
+            <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGray5Color">
+            <color red="0.8980392157" green="0.8980392157" blue="0.91764705879999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="tertiarySystemFillColor">
+            <color red="0.46274509800000002" green="0.46274509800000002" blue="0.50196078430000002" alpha="0.12" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="tintColor">
+            <color red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
