@@ -4,15 +4,32 @@
 //  Created by Senior iOS Developer on 04/08/2025.
 //
 
+/**
+ CurrencyConverterViewController.swift provides the currency converter screen and manages the conversion workflow,
+ including currency selection, amount input, conversion execution, and displaying results.
+ */
+
 import UIKit
 import Foundation
 import PromiseKit
 import SwiftyJSON
 
+/**
+ The main currency converter UI controller responsible for displaying and managing currency conversion.
+ Handles user interactions for currency selection, amount input, conversion triggering, swapping currencies,
+ and presenting conversion results. Interacts with the CurrencyConverterViewModel for performing conversions.
+ */
 class CurrencyConverterViewController: UIViewController {
+    /**
+     Enumeration representing the type of currency being picked:
+     - from: The base currency for conversion.
+     - to: The target currency for conversion.
+     */
     enum CurrencyPickType { case from, to }
+    /// Tracks which currency type is currently being picked (from or to).
     private var pickingType: CurrencyPickType?
     
+    /// Activity indicator shown during conversion or loading states.
     private let activityIndicator: UIActivityIndicatorView = {
         let indicator = UIActivityIndicatorView(style: .medium)
         indicator.hidesWhenStopped = true
@@ -21,27 +38,44 @@ class CurrencyConverterViewController: UIViewController {
     }()
     
     // MARK: - UI Elements (to be linked from storyboard)
+    /// Button to open the app menu.
     @IBOutlet weak var menuButton: UIButton!
+    /// Button for user sign up action.
     @IBOutlet weak var signUpButton: UIButton!
+    /// Label displaying the screen title.
     @IBOutlet weak var titleLabel: UILabel!
+    /// Text field for user to input the amount to convert.
     @IBOutlet weak var amountTextField: UITextField!
+    /// Text field displaying the conversion result amount.
     @IBOutlet weak var resultTextField: UITextField!
+    /// Button to select the base currency.
     @IBOutlet weak var fromCurrencyButton: UIButton!
+    /// Button to select the target currency.
     @IBOutlet weak var toCurrencyButton: UIButton!
+    /// Button to swap base and target currencies.
     @IBOutlet weak var swapButton: UIButton!
+    /// Button to trigger the currency conversion.
     @IBOutlet weak var convertButton: UIButton!
+    /// Label showing rate information text.
     @IBOutlet weak var rateInfoLabel: UILabel!
+    /// Separator view below the rateInfoLabel for visual grouping.
     private let rateInfoSeparator: UIView = {
         let view = UIView()
         view.translatesAutoresizingMaskIntoConstraints = false
         view.backgroundColor = UIColor(cgColor: CGColor(red: 0, green: 100/255, blue: 255/255, alpha: 1))
         return view
     }()
+    /// Button to show additional rate info details.
     @IBOutlet weak var infoButton: UIButton!
     
     // MARK: - ViewModel
+    /// ViewModel responsible for performing currency conversion and related business logic.
     var viewModel: CurrencyConverterViewModel = CurrencyConverterViewModel()
 
+    /**
+     Called after the controller's view is loaded into memory.
+     Sets up UI elements and configures keyboard type and dismissal gesture.
+     */
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -52,10 +86,15 @@ class CurrencyConverterViewController: UIViewController {
         view.addGestureRecognizer(tapGesture)
     }
     
+    /// Dismisses the keyboard when called, typically by a tap gesture outside text fields.
     @objc private func dismissKeyboard() {
         view.endEditing(true)
     }
     
+    /**
+     Sets up the initial UI configurations including styling, default currency values,
+     flags on buttons, padding for text fields, and layout constraints.
+     */
     private func setupUI() {
         titleLabel.numberOfLines = 2
         styleTitleLabelLastCharacter()
@@ -93,6 +132,10 @@ class CurrencyConverterViewController: UIViewController {
         ])
     }
     
+    /**
+     Styles the last character of the title label with a specific color to highlight it.
+     Called during initial UI setup.
+     */
     private func styleTitleLabelLastCharacter() {
         guard let text = titleLabel.text, !text.isEmpty else { return }
         let attributed = NSMutableAttributedString(string: text)
@@ -103,7 +146,13 @@ class CurrencyConverterViewController: UIViewController {
     
     // MARK: - TextField Styling
     
-    /// Adds left and right padding to a text field
+    /**
+     Adds left and right padding views to a UITextField to provide spacing inside the text field.
+     - Parameters:
+       - textField: The UITextField to add padding to.
+       - left: The width of the left padding.
+       - right: The width of the right padding.
+     */
     private func addPadding(to textField: UITextField, left: CGFloat, right: CGFloat) {
         let leftPaddingView = UIView(frame: CGRect(x: 0, y: 0, width: left, height: textField.frame.height))
         textField.leftView = leftPaddingView
@@ -113,7 +162,11 @@ class CurrencyConverterViewController: UIViewController {
         textField.rightViewMode = .always
     }
     
-    /// Adds currency label to amount input (no attributed value)
+    /**
+     Updates the amount input text field by adding a currency code label on its right side.
+     This label is non-interactive and purely for display.
+     - Parameter code: The currency code to display (e.g., "EUR").
+     */
     func updateAmountField(code: String) {
         let currencyLabel = UILabel()
         currencyLabel.text = code
@@ -131,7 +184,12 @@ class CurrencyConverterViewController: UIViewController {
         amountTextField.rightViewMode = .always
     }
     
-    /// Updates result text field with attributed value and currency code
+    /**
+     Updates the result text field by setting its text and adding an attributed currency code label on the right.
+     - Parameters:
+       - value: The conversion result value as string.
+       - code: The currency code to display alongside the value.
+     */
     func updateResultField(value: String, code: String) {
         resultTextField.text = value
         resultTextField.borderStyle = .none
@@ -152,7 +210,14 @@ class CurrencyConverterViewController: UIViewController {
         resultTextField.rightViewMode = .always
     }
     
-    // Helper function to set flag as a subview on a currency button
+    /**
+     Helper function to set a flag image as a subview on a currency UIButton.
+     It removes any existing flag image before adding the new one,
+     and adjusts the button's title inset to avoid overlap with the flag.
+     - Parameters:
+       - button: The UIButton on which to display the flag.
+       - flagImage: The UIImage representing the flag to display.
+     */
     private func setFlagOnButton(_ button: UIButton, flagImage: UIImage?) {
         // Remove old flag imageView if any (tag = 999)
         button.subviews.filter { $0.tag == 999 }.forEach { $0.removeFromSuperview() }
@@ -177,14 +242,21 @@ class CurrencyConverterViewController: UIViewController {
     }
     
     // MARK: - Actions
+    
+    /// Action handler for menu button tap. Intended to open the menu (implementation pending).
     @IBAction func menuTapped(_ sender: UIButton) {
         // TODO: Open menu
     }
     
+    /// Action handler for sign up button tap. Intended to handle user sign up (implementation pending).
     @IBAction func signUpTapped(_ sender: UIButton) {
         // TODO: Handle sign up
     }
     
+    /**
+     Action handler for swapping the from and to currencies.
+     Swaps button images, titles, flags, and text field contents, then updates UI accordingly.
+     */
     @IBAction func swapCurrencies(_ sender: UIButton) {
         // Swap button image and title
         let fromButtonImage = fromCurrencyButton.image(for: .normal)
@@ -217,6 +289,11 @@ class CurrencyConverterViewController: UIViewController {
         updateResultField(value: resultTextField.text ?? "", code: newToCode ?? "")
     }
     
+    /**
+     Action handler to perform currency conversion when convert button is tapped.
+     Validates input, disables UI interaction, and calls ViewModel to perform conversion asynchronously.
+     On completion, updates the UI with the converted result.
+     */
     @IBAction func convertTapped(_ sender: UIButton) {
         guard let amountText = amountTextField.text, !amountText.trimmingCharacters(in: .whitespaces).isEmpty,
               let resultText = resultTextField.text, !resultText.trimmingCharacters(in: .whitespaces).isEmpty else {
@@ -246,6 +323,7 @@ class CurrencyConverterViewController: UIViewController {
         }
     }
     
+    /// Action handler when the from currency button is tapped. Presents the currency selector for "from" currency.
     @IBAction func fromCurrencyTapped(_ sender: UIButton) {
         pickingType = .from
         let selectorVC = CurrencySelectorViewController()
@@ -253,7 +331,7 @@ class CurrencyConverterViewController: UIViewController {
         present(selectorVC, animated: true)
     }
     
-
+    /// Action handler when the to currency button is tapped. Presents the currency selector for "to" currency.
     @IBAction func toCurrencyTapped(_ sender: UIButton) {
         pickingType = .to
         let selectorVC = CurrencySelectorViewController()
@@ -261,10 +339,16 @@ class CurrencyConverterViewController: UIViewController {
         present(selectorVC, animated: true)
     }
     
+    /// Action handler for the info button tap, intended to show rate info details (implementation pending).
     @IBAction func infoTapped(_ sender: UIButton) {
         // TODO: Show rate info details
     }
     
+    /**
+     Presents an alert with the given message.
+     Also re-enables the convert button and stops the activity indicator when dismissed.
+     - Parameter message: The message to display in the alert.
+     */
     private func showAlert(message: String) {
         let alert = UIAlertController(title: "Input Required", message: message, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "OK", style: .default))
@@ -277,6 +361,11 @@ class CurrencyConverterViewController: UIViewController {
 
 
 extension CurrencyConverterViewController: CurrencySelectorDelegate {
+    /**
+     Delegate method called when a currency is selected in the CurrencySelectorViewController.
+     Updates the relevant currency button's flag and title according to the current picking type (.from or .to),
+     and updates the input/result fields accordingly.
+     */
     func didSelectCurrency(_ currency: CurrencyFlagData) {
         dismiss(animated: true, completion: nil)
         switch pickingType {
@@ -301,6 +390,14 @@ extension CurrencyConverterViewController: CurrencySelectorDelegate {
         pickingType = nil
     }
     
+    /**
+     Helper to set the title of a currency button with proper formatting and styling.
+     Prefixes the code with spaces to align title text properly with the flag image.
+     Also sets font, tintColor, alignment, and semantic attributes.
+     - Parameters:
+       - button: The UIButton whose title should be set.
+       - code: The currency code string to display.
+     */
     private func setCurrencyButtonTitle(_ button: UIButton, code: String?) {
         button.setTitle("      " + (code ?? ""), for: .normal)
         button.titleLabel?.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
@@ -313,7 +410,8 @@ extension CurrencyConverterViewController: CurrencySelectorDelegate {
 
 
 extension CurrencyFlagData {
+    /// Base64 encoded image string representing the Euro flag. Used for displaying the Euro flag icon.
     static let euroFlagBase64 = "<BASE64_EURO_FLAG>" // Replace with actual base64
+    /// Base64 encoded image string representing the Poland flag. Used for displaying the Poland flag icon.
     static let polandFlagBase64 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAAECSURBVHja7Jc9agQxDEafZmbZZn8gEHKIkCb3v0WOkDKQQJYEFlv6UsyAJ1MsbGM3VmNkF36WLOuzSaKlDTS2DmDACOyXsaY5cJ2Ak6TPJqc3exiAc8MMnIcl/K1s36ugA3SADjABvD+/4j+/kFKdXXc7xtOxAETO4A4RldqQEykXAOWMKVAlAFOgnAqA58wk1YuARKQVQKSM0P0RMEAbn2Vuu7YB8HUKwjOME9wrUHXD121y938AMeuhigo5PMo74BFgVlMKEbECCAmrCGArgLkMNUdgOBzqpUAFwAP4unxXfYKX2+YGPAEvwGPlNvABvNkiSo8NxOkVuFj/nLYG+BsA7IN3I+J4MQQAAAAASUVORK5CYII="
 }
-

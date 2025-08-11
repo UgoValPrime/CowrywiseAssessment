@@ -5,34 +5,57 @@
 //  Created by GIGL-IT on 05/08/2025.
 //
 
+/// This file defines the CurrencySelectorViewController, responsible for displaying
+/// a searchable list of currencies to the user. It allows filtering through
+/// a search bar and notifies a delegate when a currency is selected.
+/// It handles loading currency data through a view model and error presentation.
+
 import UIKit
 import Foundation
 
-let currencyCellIdentifier = CurrencyTableViewCell.reuseIdentifier
-
+/// Typealias for currency selector's view model, reused from CurrencyConverterViewModel.
 typealias CurrencySelectorViewModel = CurrencyConverterViewModel
+
+/// Typealias for currency model data (including flag information).
 typealias Currency = CurrencyFlagData
 
+/// Errors that may occur during currency selection, such as data loading or decoding failures.
 enum CurrencySelectorError: Error {
+    /// Indicates failure to load currency data from the app bundle.
     case dataLoadFailed
+    /// Indicates failure to decode currency data from the file.
     case decodingFailed
 }
 
+/// View controller that presents a searchable list of currencies and lets the user select one.
+/// Notifies the delegate of the selection.
 class CurrencySelectorViewController: UIViewController, UITableViewDataSource, UITableViewDelegate, UISearchBarDelegate {
+    
+    private let currencyCellIdentifier = "CurrencyTableViewCell"
+    
+    /// Delegate to receive callbacks when a currency is selected.
     weak var delegate: CurrencySelectorDelegate?
 
+    /// View model managing the currency data.
     private let viewModel = CurrencySelectorViewModel()
+    /// Array holding the currently filtered currencies to display.
     private var filteredCurrencies: [CurrencyFlagData] = []
 
+    /// Table view displaying all available or filtered currencies.
     private let tableView = UITableView()
+    /// Search bar for filtering currencies based on user input.
     private let searchBar = UISearchBar()
 
+    /// Called after the controller's view is loaded into memory.
+    /// Sets up the UI components and loads currency data.
     override func viewDidLoad() {
         super.viewDidLoad()
         setupViews()
         loadData()
     }
 
+    /// Sets up and configures the search bar and table view,
+    /// adding them to the view hierarchy and setting their frames and delegates.
     private func setupViews() {
         searchBar.delegate = self
         view.addSubview(searchBar)
@@ -47,6 +70,9 @@ class CurrencySelectorViewController: UIViewController, UITableViewDataSource, U
         view.addSubview(tableView)
     }
 
+    /// Loads currency data from the view model.
+    /// If data loading fails, presents an error alert.
+    /// Otherwise, initializes the filtered list and reloads the table view.
     private func loadData() {
         viewModel.loadCurrencies()
         if viewModel.currencies.isEmpty {
@@ -59,10 +85,13 @@ class CurrencySelectorViewController: UIViewController, UITableViewDataSource, U
 
     // MARK: - UITableViewDataSource
 
+    /// Returns the number of rows in the table view equal to the count of filtered currencies.
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return filteredCurrencies.count
     }
 
+    /// Dequeues and configures a CurrencyTableViewCell for the given index path
+    /// using the corresponding filtered currency data.
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         guard let cell = tableView.dequeueReusableCell(withIdentifier: currencyCellIdentifier, for: indexPath) as? CurrencyTableViewCell else {
             return UITableViewCell()
@@ -72,6 +101,8 @@ class CurrencySelectorViewController: UIViewController, UITableViewDataSource, U
         return cell
     }
 
+    /// Handles selection of a currency in the table view.
+    /// Notifies the delegate of the selected currency and dismisses the view controller.
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let selectedCurrency = filteredCurrencies[indexPath.row]
         delegate?.didSelectCurrency(selectedCurrency)
@@ -80,6 +111,9 @@ class CurrencySelectorViewController: UIViewController, UITableViewDataSource, U
 
     // MARK: - UISearchBarDelegate
 
+    /// Called when the search bar text changes.
+    /// Filters the currency list based on the search text (matching name or code),
+    /// or resets to full list if search text is empty, then reloads the table view.
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
         if searchText.isEmpty {
             filteredCurrencies = viewModel.currencies
@@ -92,6 +126,8 @@ class CurrencySelectorViewController: UIViewController, UITableViewDataSource, U
         tableView.reloadData()
     }
 
+    /// Presents an alert with a user-friendly message corresponding to the given error.
+    /// - Parameter error: The CurrencySelectorError to display.
     private func showError(_ error: CurrencySelectorError) {
         let message: String
         switch error {
@@ -106,3 +142,4 @@ class CurrencySelectorViewController: UIViewController, UITableViewDataSource, U
         present(alert, animated: true)
     }
 }
+
