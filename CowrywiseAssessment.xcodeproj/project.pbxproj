@@ -40,11 +40,6 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		BF40BDEE2E47A6670000568A /* CowrywiseAssessmentTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = CowrywiseAssessmentTests;
-			sourceTree = "<group>";
-		};
 		BFF0B3972E3FF86E00F69FC1 /* CowrywiseAssessment */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -82,7 +77,6 @@
 			isa = PBXGroup;
 			children = (
 				BFF0B3972E3FF86E00F69FC1 /* CowrywiseAssessment */,
-				BF40BDEE2E47A6670000568A /* CowrywiseAssessmentTests */,
 				BFF0B3962E3FF86E00F69FC1 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -111,9 +105,6 @@
 			);
 			dependencies = (
 				BF40BDF22E47A6670000568A /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				BF40BDEE2E47A6670000568A /* CowrywiseAssessmentTests */,
 			);
 			name = CowrywiseAssessmentTests;
 			packageProductDependencies = (
